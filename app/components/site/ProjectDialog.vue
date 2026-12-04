@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { project, origin, close } = useProjectDialog()
+const { t } = useLocale()
 
 const visible = computed({
   get: () => Boolean(project.value),
@@ -16,7 +17,7 @@ const visible = computed({
     :origin="origin"
   >
     <div v-if="project" class="dialog__body">
-      <button class="dialog__close" type="button" @click="close">Закрыть ✕</button>
+      <button class="dialog__close" type="button" @click="close">{{ t('dialogs.close') }}</button>
       <p class="mono dialog__meta">
         {{ project.tag }} · {{ project.company }} · {{ project.period }}
       </p>

@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { approach, facts } from '~/data/about'
-import { profile } from '~/data/profile'
 import { formatCount } from '~/utils/format'
+
+const { approach, facts, profile } = useContent()
+const { locale, t } = useLocale()
 </script>
 
 <template>
@@ -9,17 +10,20 @@ import { formatCount } from '~/utils/format'
     <span class="section-num" aria-hidden="true">01</span>
 
     <div class="container about__inner">
-      <p class="mono">(01) Обо мне</p>
+      <p class="mono">{{ t('about.label') }}</p>
       <h2 id="about-heading" class="section-title">
-        От интерфейса до архитектуры: закрываю frontend-задачи целиком
+        {{ t('about.heading') }}
+        <svg class="heading-line" viewBox="0 0 200 12" aria-hidden="true">
+          <path pathLength="1" d="M2 7 Q27 -1 52 7 T102 7 T152 7 T198 7" />
+        </svg>
       </h2>
 
       <div class="about__cv">
-        <a class="btn btn--big" :href="profile.resumeUrl">Скачать резюме PDF ↓</a>
+        <a class="btn btn--big" :href="profile.resumeUrl">{{ t('about.resume') }}</a>
       </div>
 
       <div class="about__stats">
-        <article v-for="card in approach" :key="card.title" class="about__stat">
+        <article v-for="(card, i) in approach" :key="i" class="about__stat">
           <i class="about__stat-node" />
           <h3 class="about__stat-title">{{ card.title }}</h3>
           <p class="about__stat-text">{{ card.text }}</p>
@@ -29,11 +33,11 @@ import { formatCount } from '~/utils/format'
       <div class="about__nums">
         <div
           v-for="(fact, i) in facts"
-          :key="fact.value"
+          :key="i"
           class="about__num"
           :class="`about__num--${i + 1}`"
         >
-          <b class="about__num-value" :data-n="fact.value">{{ formatCount(fact.value) }}</b>
+          <b class="about__num-value" :data-n="fact.value">{{ formatCount(fact.value, locale) }}</b>
           <p class="about__num-text">{{ fact.text }}</p>
         </div>
       </div>

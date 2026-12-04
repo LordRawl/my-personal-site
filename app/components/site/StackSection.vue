@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { marqueeRows, skillGroups } from '~/data/skills'
+const { marqueeRows, skillGroups } = useContent()
+const { t } = useLocale()
 </script>
 
 <template>
@@ -8,8 +9,13 @@ import { marqueeRows, skillGroups } from '~/data/skills'
 
     <div class="stack__inner section-pad">
       <div class="container">
-        <p class="mono">(03) Стек</p>
-        <h2 id="stack-heading" class="section-title">Инструменты, которыми работаю</h2>
+        <p class="mono">{{ t('stack.label') }}</p>
+        <h2 id="stack-heading" class="section-title">
+        {{ t('stack.heading') }}
+        <svg class="heading-line" viewBox="0 0 200 12" aria-hidden="true">
+          <path pathLength="1" d="M2 7 Q27 -1 52 7 T102 7 T152 7 T198 7" />
+        </svg>
+      </h2>
       </div>
 
       <div class="stack__marquee" aria-hidden="true">
@@ -29,7 +35,7 @@ import { marqueeRows, skillGroups } from '~/data/skills'
 
       <div class="container">
         <div class="stack__groups">
-          <div v-for="group in skillGroups" :key="group.title" class="stack__group">
+          <div v-for="(group, i) in skillGroups" :key="i" class="stack__group">
             <h3 class="stack__group-title">{{ group.title }}</h3>
             <ul class="stack__list">
               <li v-for="item in group.items" :key="item" class="stack__item">

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { courses, education, jobs, languages } from '~/data/experience'
+const { courses, education, jobs, languages } = useContent()
+const { t } = useLocale()
 </script>
 
 <template>
@@ -8,15 +9,20 @@ import { courses, education, jobs, languages } from '~/data/experience'
 
     <div class="container xp__inner">
       <div class="xp__head">
-        <p class="mono">(04) Опыт</p>
-        <h2 id="experience-heading" class="section-title">Девять лет в проде</h2>
+        <p class="mono">{{ t('experience.label') }}</p>
+        <h2 id="experience-heading" class="section-title">
+        {{ t('experience.heading') }}
+        <svg class="heading-line" viewBox="0 0 200 12" aria-hidden="true">
+          <path pathLength="1" d="M2 7 Q27 -1 52 7 T102 7 T152 7 T198 7" />
+        </svg>
+      </h2>
       </div>
 
       <div class="xp__timeline">
         <div class="xp__rail" />
         <i class="xp__dot" />
 
-        <article v-for="job in jobs" :key="job.company + job.period" class="xp__job">
+        <article v-for="(job, i) in jobs" :key="i" class="xp__job">
           <i class="xp__job-node" />
           <div class="xp__job-meta">
             <p class="mono xp__job-meta-item">{{ job.period }}</p>
@@ -35,7 +41,7 @@ import { courses, education, jobs, languages } from '~/data/experience'
 
       <div class="xp__edu">
         <div class="xp__edu-row">
-          <p class="mono">Образование</p>
+          <p class="mono">{{ t('experience.education') }}</p>
           <div>
             <b class="xp__edu-year">{{ education.year }}</b>
             <p class="xp__edu-text">{{ education.university }}</p>
@@ -44,16 +50,16 @@ import { courses, education, jobs, languages } from '~/data/experience'
         </div>
 
         <div class="xp__edu-row">
-          <p class="mono">Курсы</p>
+          <p class="mono">{{ t('experience.courses') }}</p>
           <ul class="xp__courses">
-            <li v-for="course in courses" :key="course.title" class="xp__course">
+            <li v-for="(course, i) in courses" :key="i" class="xp__course">
               <span class="xp__course-year">{{ course.year }}</span>{{ course.title }}
             </li>
           </ul>
         </div>
 
         <div class="xp__edu-row">
-          <p class="mono">Языки</p>
+          <p class="mono">{{ t('experience.languages') }}</p>
           <div class="xp__langs">
             <p v-for="language in languages" :key="language.name" class="xp__lang">
               {{ language.name }}<small class="xp__lang-level">{{ language.level }}</small>
