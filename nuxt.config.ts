@@ -8,6 +8,9 @@ export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/fonts'],
   fonts: {
     processCSSVariables: false,
+    defaults: {
+      preload: true,
+    },
     families: [
       { name: 'Unbounded', provider: 'google', weights: [700, 900], subsets: ['cyrillic', 'latin'] },
       {
@@ -16,12 +19,7 @@ export default defineNuxtConfig({
         weights: [400, 500, 700],
         subsets: ['cyrillic', 'latin'],
       },
-      {
-        name: 'Oswald',
-        provider: 'google',
-        weights: [500, 700],
-        subsets: ['cyrillic', 'latin'],
-      },
+      { name: 'Oswald', provider: 'google', weights: [500, 700], subsets: ['cyrillic', 'latin'] },
     ],
   },
   components: [
