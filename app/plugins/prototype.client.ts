@@ -10,9 +10,6 @@ import { clamp01, smoothstep } from '~/utils/ease'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const headingLine =
-  '<svg class="heading-line" viewBox="0 0 200 12" aria-hidden="true"><path pathLength="1" d="M2 7 Q27 -1 52 7 T102 7 T152 7 T198 7"/></svg>'
-
 export default defineNuxtPlugin((nuxtApp) => {
   const reduce =
     import.meta.client && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -60,10 +57,6 @@ export default defineNuxtPlugin((nuxtApp) => {
         moveX(0)
       })
     }
-
-    document.querySelectorAll<HTMLElement>('.section-title, .contacts__heading').forEach((heading) => {
-      heading.insertAdjacentHTML('beforeend', headingLine)
-    })
 
     reveal.arm('.works__item, .stack__group, .xp__edu-row, .section-title, .contacts__heading')
     reveal.count('.about__num')
@@ -297,60 +290,70 @@ export default defineNuxtPlugin((nuxtApp) => {
     const media = gsap.matchMedia()
     if (!reduce)
       media.add('(min-width: 0px)', () => {
-        gsap.from('.hero__word', {
-          clipPath: 'inset(0 0 100% 0)',
-          yPercent: 30,
-          duration: 1.5,
-          ease: 'power4.out',
-          stagger: 0.18,
-          delay: 0.1,
-          clearProps: 'clipPath,transform',
-        })
-        gsap.from('.hero__photo', {
-          clipPath: 'inset(100% 0 0 0)',
-          y: 40,
-          duration: 1.5,
-          ease: 'power3.out',
-          delay: 0.3,
-          clearProps: 'clipPath,transform',
-        })
-        gsap.from('.hero__plate', {
-          opacity: 0,
-          duration: 1.2,
-          ease: 'power2.out',
-          delay: 1.1,
-        })
-        gsap.from('.hero__eyebrow,.hero__copy>*', {
-          y: 20,
-          opacity: 0,
-          duration: 1,
-          stagger: 0.12,
-          delay: 0.8,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-        })
-        const scrub = (trigger: string, start: string, end: string) => ({
-          trigger,
-          start,
-          end,
-          scrub: true,
-        })
-        gsap.to('.hero__word--back', {
-          xPercent: -5,
-          ease: 'none',
-          scrollTrigger: scrub('.hero', 'top top', 'bottom top'),
-        })
-        gsap.to('.hero__word--front', {
-          xPercent: 5,
-          ease: 'none',
-          scrollTrigger: scrub('.hero', 'top top', 'bottom top'),
-        })
-        gsap.to('.hero__pic', {
-          y: 60,
-          ease: 'none',
-          scrollTrigger: scrub('.hero', 'top top', 'bottom top'),
-        })
-        window.setTimeout(() => ScrollTrigger.refresh(), 1200)
+        const playHero = () => {
+          document.querySelector('.hero')?.classList.add('hero--played')
+          gsap.from('.hero__word', {
+            clipPath: 'inset(0 0 100% 0)',
+            yPercent: 30,
+            duration: 1.5,
+            ease: 'power4.out',
+            stagger: 0.18,
+            delay: 0.1,
+            clearProps: 'clipPath,transform',
+          })
+          gsap.from('.hero__photo', {
+            clipPath: 'inset(100% 0 0 0)',
+            y: 40,
+            duration: 1.5,
+            ease: 'power3.out',
+            delay: 0.3,
+            clearProps: 'clipPath,transform',
+          })
+          gsap.from('.hero__plate', {
+            opacity: 0,
+            duration: 1.2,
+            ease: 'power2.out',
+            delay: 1.1,
+          })
+          gsap.from('.hero__eyebrow,.hero__copy>*', {
+            y: 20,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.12,
+            delay: 0.8,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          })
+          const scrub = (trigger: string, start: string, end: string) => ({
+            trigger,
+            start,
+            end,
+            scrub: true,
+          })
+          gsap.to('.hero__word--back', {
+            xPercent: -5,
+            ease: 'none',
+            scrollTrigger: scrub('.hero', 'top top', 'bottom top'),
+          })
+          gsap.to('.hero__word--front', {
+            xPercent: 5,
+            ease: 'none',
+            scrollTrigger: scrub('.hero', 'top top', 'bottom top'),
+          })
+          gsap.to('.hero__pic', {
+            y: 60,
+            ease: 'none',
+            scrollTrigger: scrub('.hero', 'top top', 'bottom top'),
+          })
+          window.setTimeout(() => ScrollTrigger.refresh(), 1200)
+        }
+
+        const loaderDone = useState('loader-done', () => false)
+        if (document.documentElement.classList.contains('is-loading') && !loaderDone.value) {
+          window.addEventListener('vansite:loader-done', playHero, { once: true })
+        } else {
+          playHero()
+        }
       })
 
     dispose = () => {
