@@ -1,9 +1,11 @@
+<script setup lang="ts">
+const { t } = useLocale()
+</script>
+
 <template>
   <section class="hero page-section" aria-labelledby="hero-title">
-    <h1 id="hero-title" class="sr">
-      Frontend под ключ — разработка и проектирование интерфейсов, резюме Ивана Есина
-    </h1>
-    <p class="mono hero__eyebrow">Frontend-разработчик · Vue 3 · Nuxt · TypeScript</p>
+    <h1 id="hero-title" class="sr">{{ t('hero.title') }}</h1>
+    <p class="mono hero__eyebrow">{{ t('hero.eyebrow') }}</p>
 
     <div class="hero__stage">
       <div class="hero__word hero__word--back" aria-hidden="true">FRONTEND</div>
@@ -15,19 +17,16 @@
           src="/portrait.webp"
           width="800"
           height="1586"
-          alt="Иван Есин, frontend-разработчик"
+          :alt="t('hero.alt')"
         />
       </div>
-      <div class="hero__word hero__word--front" aria-hidden="true">ПОД КЛЮЧ</div>
+      <div class="hero__word hero__word--front" aria-hidden="true">{{ t('hero.word') }}</div>
     </div>
 
     <div class="hero__copy">
-      <p class="hero__text">
-        Беру задачу целиком: от макета и архитектуры до продакшена. Vue 3, Nuxt,
-        TypeScript — 9+ лет и 80+ проектов в проде.
-      </p>
+      <p class="hero__text">{{ t('hero.text') }}</p>
       <div class="hero__cta">
-        <a class="btn btn--big" href="#works">Смотреть проекты ↓</a>
+        <a class="btn btn--big" href="#works">{{ t('hero.cta') }}</a>
       </div>
     </div>
 
@@ -187,5 +186,21 @@ html[data-theme='light'] .hero__copy::before {
   .hero__word--front {
     top: 50%;
   }
+}
+html.reveal .hero:not(.hero--played) .hero__word {
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(30%);
+}
+html.reveal .hero:not(.hero--played) .hero__photo {
+  clip-path: inset(100% 0 0 0);
+  transform: translateY(40px);
+}
+html.reveal .hero:not(.hero--played) .hero__plate {
+  opacity: 0;
+}
+html.reveal .hero:not(.hero--played) .hero__eyebrow,
+html.reveal .hero:not(.hero--played) .hero__copy > * {
+  opacity: 0;
+  transform: translateY(20px);
 }
 </style>
