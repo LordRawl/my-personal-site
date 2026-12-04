@@ -414,6 +414,7 @@ const store={
   reset(){const l=this.data.lang,s=this.data.sound;this.data=this.def();this.data.lang=l;this.data.sound=s;try{localStorage.removeItem(KEY)}catch(e){}this.save()}
 };
 store.load();lang=store.data.lang;
+const qLang=qs.get('lang');if(qLang==='ru'||qLang==='en'){lang=qLang;store.data.lang=lang;store.save()}
 window.addEventListener('storage',e=>{if(e.key===KEY){store.load();lang=store.data.lang;refreshAll()}});
 
 /* ---------- sound ---------- */
