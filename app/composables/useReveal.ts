@@ -25,7 +25,8 @@ export const useReveal = (reduce: boolean) => {
         const start = performance.now()
         const step = (now: number) => {
           const k = Math.min(1, (now - start) / 1500)
-          value.textContent = `${Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString('ru-RU')}+`
+          const locale = document.documentElement.lang === 'en' ? 'en-US' : 'ru-RU'
+          value.textContent = `${Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString(locale)}+`
           if (k < 1) requestAnimationFrame(step)
         }
         requestAnimationFrame(step)
