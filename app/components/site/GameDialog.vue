@@ -1,14 +1,16 @@
 <script setup lang="ts">
 const { open, origin, close } = useGameDialog()
+const { locale, t } = useLocale()
 const iframeRef = ref<HTMLIFrameElement | null>(null)
 const loaded = ref(false)
+const gameSrc = computed(() => `/game-frontend.html?lang=${locale.value}`)
 
 watch(open, (value) => {
   if (value) {
     loaded.value = false
     nextTick(() => {
       if (iframeRef.value && !iframeRef.value.src) {
-        iframeRef.value.src = '/game-frontend.html'
+        iframeRef.value.src = gameSrc.value
       }
     })
   } else {
@@ -32,18 +34,18 @@ const onLoad = () => {
     :origin="origin"
   >
     <div class="dialog__body dialog__body--game">
-      <button class="dialog__close dialog__close--outside" type="button" aria-label="Закрыть" @click="close">×</button>
+      <button class="dialog__close dialog__close--outside" type="button" :aria-label="t('dialogs.gameClose')" @click="close">×</button>
       <div class="dialog__frame">
         <iframe
           v-if="open"
           ref="iframeRef"
           class="dialog__iframe"
-          src="/game-frontend.html"
-          title="Frontend Game"
+          :src="gameSrc"
+          :title="t('dialogs.gameTitle')"
           loading="lazy"
           @load="onLoad"
         />
-        <div v-if="!loaded" class="dialog__placeholder">Загрузка игры...</div>
+        <div v-if="!loaded" class="dialog__placeholder">{{ t('dialogs.gameLoading') }}</div>
       </div>
     </div>
   </BaseDialog>

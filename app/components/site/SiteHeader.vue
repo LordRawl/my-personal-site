@@ -1,18 +1,19 @@
 <script setup lang="ts">
-import { nav } from '~/data/navigation'
-import { profile } from '~/data/profile'
-
+const { nav, profile } = useContent()
+const { isEnglish, toggle: toggleLang, t } = useLocale()
 const { open: menuOpen, active, toggle } = useSiteMenu()
 const { isLight, toggle: toggleTheme } = useTheme()
 </script>
 
 <template>
   <header class="header">
-    <a class="header__logo" href="#top" aria-label="На главную">
-      <span class="header__roll"><b class="header__roll-text" data-t="ИЕ">ИЕ</b></span>
+    <a class="header__logo" href="#top" :aria-label="t('header.toTop')">
+      <span class="header__roll">
+        <b class="header__roll-text" :data-t="profile.initials">{{ profile.initials }}</b>
+      </span>
     </a>
 
-    <nav class="header__nav" aria-label="Основная навигация">
+    <nav class="header__nav" :aria-label="t('header.navLabel')">
       <a
         v-for="item in nav"
         :key="item.id"
@@ -28,7 +29,7 @@ const { isLight, toggle: toggleTheme } = useTheme()
       <button
         class="header__theme"
         type="button"
-        :aria-label="isLight ? 'Включить тёмную тему' : 'Включить светлую тему'"
+        :aria-label="t(isLight ? 'header.themeToDark' : 'header.themeToLight')"
         :aria-pressed="isLight"
         @click="toggleTheme"
       >
@@ -59,6 +60,15 @@ const { isLight, toggle: toggleTheme } = useTheme()
           <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2z" />
         </svg>
       </button>
+      <button
+        class="header__lang"
+        type="button"
+        :lang="isEnglish ? 'ru' : 'en'"
+        :aria-label="t('header.switchLang')"
+        @click="toggleLang"
+      >
+        {{ isEnglish ? 'RU' : 'EN' }}
+      </button>
       <a
         class="btn btn--sm"
         :href="profile.telegram"
@@ -83,7 +93,7 @@ const { isLight, toggle: toggleTheme } = useTheme()
         class="header__burger"
         type="button"
         aria-controls="site-menu"
-        :aria-label="menuOpen ? 'Закрыть меню' : 'Открыть меню'"
+        :aria-label="t(menuOpen ? 'header.menuClose' : 'header.menuOpen')"
         :aria-expanded="menuOpen"
         @click="toggle"
       >
@@ -204,7 +214,8 @@ const { isLight, toggle: toggleTheme } = useTheme()
   gap: 6px;
   padding: 6px;
 }
-.header__theme {
+.header__theme,
+.header__lang {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -220,6 +231,10 @@ const { isLight, toggle: toggleTheme } = useTheme()
     border-color 0.3s,
     color 0.3s;
 }
+.header__lang {
+  font: 700 0.7rem var(--fm);
+  letter-spacing: 0.08em;
+}
 .header__theme svg {
   width: 18px;
   height: 18px;
@@ -234,13 +249,15 @@ html[data-theme='light'] .header__theme-moon {
   display: none;
 }
 @media (hover: hover) {
-  .header__theme:hover {
+  .header__theme:hover,
+  .header__lang:hover {
     background: var(--hot);
     border-color: var(--hot);
     color: #fff;
   }
 }
-.header__theme:focus-visible {
+.header__theme:focus-visible,
+.header__lang:focus-visible {
   outline: 2px solid var(--hot);
   outline-offset: 2px;
 }
@@ -302,13 +319,15 @@ html[data-theme='light'] .header > * {
   color: var(--dk);
 }
 html[data-theme='light'] .header__theme,
+html[data-theme='light'] .header__lang,
 html[data-theme='light'] .header__burger {
   border-color: rgba(11, 7, 5, 0.28);
   color: var(--dk);
 }
 @media (hover: hover) {
   html[data-theme='light'] .header__logo:hover,
-  html[data-theme='light'] .header__theme:hover {
+  html[data-theme='light'] .header__theme:hover,
+  html[data-theme='light'] .header__lang:hover {
     background: var(--hot);
     border-color: var(--hot);
     color: #fff;

@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { projects } from '~/data/projects'
 import type { Project } from '~/types/site'
 
+const { projects } = useContent()
+const { t } = useLocale()
 const { open } = useProjectDialog()
 const { show: showGame } = useGameDialog()
 
@@ -12,15 +13,15 @@ const slots = computed<Slot[]>(() => {
   const list: Slot[] = []
   let cursor = 0
   for (const filled of pattern) {
-    if (filled && cursor < projects.length) {
-      list.push({ project: projects[cursor], index: cursor })
+    if (filled && cursor < projects.value.length) {
+      list.push({ project: projects.value[cursor], index: cursor })
       cursor += 1
     } else {
       list.push(null)
     }
   }
-  while (cursor < projects.length) {
-    list.push({ project: projects[cursor], index: cursor })
+  while (cursor < projects.value.length) {
+    list.push({ project: projects.value[cursor], index: cursor })
     cursor += 1
   }
   return list
@@ -39,15 +40,20 @@ const aim = (event: PointerEvent) => {
     <SectionSeam fx="ridge" num="02" from="light" to="dark" flip />
 
     <div class="container section-pad">
-      <p class="mono">(02) Проекты</p>
-      <h2 id="works-heading" class="section-title">Что я делал</h2>
+      <p class="mono">{{ t('works.label') }}</p>
+      <h2 id="works-heading" class="section-title">
+        {{ t('works.heading') }}
+        <svg class="heading-line" viewBox="0 0 200 12" aria-hidden="true">
+          <path pathLength="1" d="M2 7 Q27 -1 52 7 T102 7 T152 7 T198 7" />
+        </svg>
+      </h2>
 
       <div class="works__tiles">
         <i class="works__glow" aria-hidden="true" />
         <ul class="works__grid">
           <li
             v-for="(slot, i) in slots"
-            :key="slot ? slot.project.title : `empty-${i}`"
+            :key="slot ? `work-${slot.index}` : `empty-${i}`"
             class="works__item"
             :class="{ 'works__item--empty': !slot }"
             :aria-hidden="slot ? undefined : 'true'"
@@ -70,7 +76,7 @@ const aim = (event: PointerEvent) => {
               <span class="works__card-foot">
                 <span>{{ slot.project.company }} · {{ slot.project.period }}</span>
                 <b class="works__card-more">
-                  Подробнее
+                  {{ t('works.more') }}
                   <svg
                     class="arrow"
                     viewBox="0 0 24 24"
@@ -91,7 +97,7 @@ const aim = (event: PointerEvent) => {
                 <span class="works__card-rev-value">{{ slot.project.metric.value }}</span>
                 <b class="works__card-rev-label">{{ slot.project.metric.label }}</b>
                 <b class="works__card-rev-more">
-                  Подробнее
+                  {{ t('works.more') }}
                   <svg
                     class="arrow"
                     viewBox="0 0 24 24"
@@ -118,10 +124,10 @@ const aim = (event: PointerEvent) => {
           class="works__coin"
           type="button"
           aria-haspopup="dialog"
-          aria-label="Хочешь поиграть? Открыть мини-игру"
+          :aria-label="t('works.gameAria')"
           @click="showGame($event)"
         >
-            <span class="works__coin-say" aria-hidden="true">Поиграем?</span>
+            <span class="works__coin-say" aria-hidden="true">{{ t('works.gameSay') }}</span>
           <svg class="works__coin-icon" viewBox="0 0 64 64" width="58" height="58" aria-hidden="true">
             <rect
               x="7"

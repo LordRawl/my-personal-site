@@ -1,13 +1,12 @@
 <script setup lang="ts">
-import { nav } from '~/data/navigation'
-import { profile } from '~/data/profile'
-
+const { nav, profile } = useContent()
+const { t } = useLocale()
 const nameEl = ref<HTMLElement | null>(null)
 const shown = ref(false)
 
 const letters = computed(() => {
   let letter = 0
-  return Array.from(profile.name).map((char) => {
+  return Array.from(profile.value.name).map((char) => {
     const space = char === ' '
     return { char, space, index: space ? -1 : letter++ }
   })
@@ -47,6 +46,11 @@ const fit = () => {
   fn.style.marginRight = `${(-rightGap * size) / 100}px`
 }
 
+watch(
+  () => profile.value.name,
+  () => nextTick(fit),
+)
+
 onMounted(() => {
   fit()
   window.addEventListener('resize', fit)
@@ -81,8 +85,8 @@ onBeforeUnmount(() => {
 
     <div class="container">
       <div class="footer__top">
-        <p class="footer__copyright">© 2017 - 2026 Есин Иван Павлович</p>
-        <nav class="footer__nav" aria-label="Футер">
+        <p class="footer__copyright">{{ t('footer.copyright') }}</p>
+        <nav class="footer__nav" :aria-label="t('footer.navLabel')">
           <a
             v-for="item in nav"
             :key="item.id"

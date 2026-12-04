@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { nav } from '~/data/navigation'
-import { profile } from '~/data/profile'
-
+const { nav, profile } = useContent()
+const { t } = useLocale()
 const { open, active, origin } = useSiteMenu()
 const smooth = useSmoothScroll()
 const panel = ref<HTMLElement | null>(null)
@@ -81,9 +80,9 @@ onBeforeUnmount(() => {
     :style="{ '--bx': `${origin.x}px`, '--by': `${origin.y}px` }"
     role="dialog"
     aria-modal="true"
-    aria-label="Навигация по разделам"
+    :aria-label="t('menu.navLabel')"
   >
-    <nav class="menu__nav" aria-label="Разделы">
+    <nav class="menu__nav" :aria-label="t('menu.sectionsLabel')">
       <ol class="menu__list">
         <li v-for="(item, i) in nav" :key="item.id" class="menu__item">
           <a
@@ -102,7 +101,7 @@ onBeforeUnmount(() => {
 
     <div class="menu__footer">
       <a class="btn" :href="profile.telegram" target="_blank" rel="noreferrer">
-        Написать в Telegram
+        {{ t('menu.telegram') }}
         <svg
           class="arrow"
           viewBox="0 0 24 24"

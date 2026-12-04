@@ -1,3 +1,5 @@
+export type Locale = 'ru' | 'en'
+
 export interface Project {
   tag: string
   company: string

@@ -1,2 +1,4 @@
-export const formatCount = (value: number) =>
-  `${String(value).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0')}+`
+import type { Locale } from '~/types/site'
+
+export const formatCount = (value: number, locale: Locale = 'ru') =>
+  `${value.toLocaleString(locale === 'en' ? 'en-US' : 'ru-RU')}+`

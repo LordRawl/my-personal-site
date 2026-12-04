@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { t } = useLocale()
 const name = ref('')
 const contact = ref('')
 const message = ref('')
@@ -12,6 +13,7 @@ const contactEl = ref<HTMLInputElement | null>(null)
 const messageEl = ref<HTMLTextAreaElement | null>(null)
 
 const t0 = import.meta.client ? Date.now() : 0
+const statusText = computed(() => (status.value ? t(`contacts.${status.value}`) : ''))
 
 const submit = async () => {
   if (busy.value) return
@@ -29,11 +31,11 @@ const submit = async () => {
         : null
   if (el) {
     el.value?.focus()
-    status.value = 'Проверьте поля: имя от 2, контакт от 3, задача от 10 символов.'
+    status.value = 'statusInvalid'
     return
   }
   busy.value = true
-  status.value = 'Отправляю…'
+  status.value = 'statusSending'
   try {
     const res = await $fetch<{ ok?: boolean }>('/api/contact', {
       method: 'POST',
@@ -46,12 +48,12 @@ const submit = async () => {
       },
     })
     if (!res.ok) throw new Error('send failed')
-    status.value = 'Готово: заявка отправлена. Отвечу в ближайшее время.'
+    status.value = 'statusSuccess'
     name.value = ''
     contact.value = ''
     message.value = ''
   } catch {
-    status.value = 'Не получилось отправить. Напишите в Telegram: @lordrawl'
+    status.value = 'statusError'
   } finally {
     busy.value = false
   }
@@ -65,11 +67,14 @@ const submit = async () => {
     <div class="container section-pad">
       <div class="contacts__grid">
         <div class="contacts__intro">
-          <p class="mono">(05) Контакты</p>
-          <h2 id="contacts-heading" class="contacts__heading">Обсудим задачу</h2>
-          <p class="contacts__lead">
-            Открыт к удалённой работе, частичной занятости и проектным задачам.
-          </p>
+          <p class="mono">{{ t('contacts.label') }}</p>
+          <h2 id="contacts-heading" class="contacts__heading">
+            {{ t('contacts.heading') }}
+            <svg class="heading-line" viewBox="0 0 200 12" aria-hidden="true">
+              <path pathLength="1" d="M2 7 Q27 -1 52 7 T102 7 T152 7 T198 7" />
+            </svg>
+          </h2>
+          <p class="contacts__lead">{{ t('contacts.lead') }}</p>
 
           <ul class="contacts__socials">
             <li class="contacts__social">
@@ -100,7 +105,7 @@ const submit = async () => {
               <a
                 class="contacts__social-link"
                 href="mailto:lordrawl@gmail.com"
-                aria-label="Написать на lordrawl@gmail.com"
+                :aria-label="t('contacts.mailAria')"
                 title="lordrawl@gmail.com"
               >
                 <svg class="contacts__social-icon" aria-hidden="true"><use href="#contact-mail" /></svg>
@@ -144,7 +149,7 @@ const submit = async () => {
 
         <form class="contacts__form" novalidate @submit.prevent="submit">
           <div class="contacts__field">
-            <label class="contacts__label" for="contact-name">Имя</label>
+            <label class="contacts__label" for="contact-name">{{ t('contacts.name') }}</label>
             <input
               id="contact-name"
               ref="nameEl"
@@ -157,7 +162,7 @@ const submit = async () => {
             />
           </div>
           <div class="contacts__field">
-            <label class="contacts__label" for="contact-channel">Контакт</label>
+            <label class="contacts__label" for="contact-channel">{{ t('contacts.contact') }}</label>
             <input
               id="contact-channel"
               ref="contactEl"
@@ -165,13 +170,13 @@ const submit = async () => {
               class="contacts__input"
               name="contact"
               autocomplete="off"
-              placeholder="Telegram или e-mail"
+              :placeholder="t('contacts.contactPlaceholder')"
               :aria-invalid="invalid.contact"
               required
             />
           </div>
           <div class="contacts__field">
-            <label class="contacts__label" for="contact-message">Задача</label>
+            <label class="contacts__label" for="contact-message">{{ t('contacts.task') }}</label>
             <textarea
               id="contact-message"
               ref="messageEl"
@@ -185,12 +190,12 @@ const submit = async () => {
           </div>
 
           <div class="contacts__honeypot" aria-hidden="true">
-            <label>Не заполнять<input v-model="website" name="website" tabindex="-1" autocomplete="off" /></label>
+            <label>{{ t('contacts.honeypot') }}<input v-model="website" name="website" tabindex="-1" autocomplete="off" /></label>
           </div>
 
-          <p v-if="status" class="contacts__status" role="status" aria-live="polite">{{ status }}</p>
+          <p v-if="status" class="contacts__status" role="status" aria-live="polite">{{ statusText }}</p>
           
-          <button class="btn btn--big" type="submit" :disabled="busy">Отправить</button>
+          <button class="btn btn--big" type="submit" :disabled="busy">{{ t('contacts.submit') }}</button>
         </form>
       </div>
     </div>
@@ -226,7 +231,7 @@ html[data-theme='light'] .contacts__heading .heading-line path {
 }
 @media (min-width: 1024px) {
   .contacts__grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0,1fr));
     column-gap: 5rem;
     align-items: start;
   }
