@@ -1,9 +1,20 @@
 <script setup lang="ts">
+const props = defineProps<{ homeLinks?: boolean }>()
+
 const { nav, profile } = useContent()
 const { t } = useLocale()
 const { open, active, origin } = useSiteMenu()
 const smooth = useSmoothScroll()
 const panel = ref<HTMLElement | null>(null)
+
+const navHref = (id: string) => (props.homeLinks ? `/#${id}` : `#${id}`)
+
+const go = (event: MouseEvent, id: string) => {
+  if (!props.homeLinks) return
+  event.preventDefault()
+  open.value = false
+  clearError({ redirect: navHref(id) })
+}
 
 const focusables = () =>
   Array.from(
@@ -89,8 +100,9 @@ onBeforeUnmount(() => {
             class="menu__link"
             :class="{ 'is-current': active === item.id }"
             :style="{ '--i': i }"
-            :href="`#${item.id}`"
+            :href="navHref(item.id)"
             :aria-current="active === item.id ? 'true' : undefined"
+            @click="go($event, item.id)"
           >
             <small class="menu__num">{{ item.num }}</small>
             <span class="menu__label">{{ item.label }}</span>

@@ -1,13 +1,28 @@
 <script setup lang="ts">
+const props = defineProps<{ homeLinks?: boolean }>()
+
 const { nav, profile } = useContent()
 const { isEnglish, toggle: toggleLang, t } = useLocale()
 const { open: menuOpen, active, toggle } = useSiteMenu()
 const { isLight, toggle: toggleTheme } = useTheme()
+
+const navHref = (id: string) => (props.homeLinks ? `/#${id}` : `#${id}`)
+
+const go = (event: MouseEvent, to: string) => {
+  if (!props.homeLinks) return
+  event.preventDefault()
+  clearError({ redirect: to })
+}
 </script>
 
 <template>
   <header class="header">
-    <a class="header__logo" href="#top" :aria-label="t('header.toTop')">
+    <a
+      class="header__logo"
+      :href="homeLinks ? '/' : '#top'"
+      :aria-label="t('header.toTop')"
+      @click="go($event, '/')"
+    >
       <span class="header__roll">
         <b class="header__roll-text" :data-t="profile.initials">{{ profile.initials }}</b>
       </span>
@@ -19,8 +34,9 @@ const { isLight, toggle: toggleTheme } = useTheme()
         :key="item.id"
         class="header__nav-link"
         :class="{ 'is-on': active === item.id }"
-        :href="`#${item.id}`"
+        :href="navHref(item.id)"
         :aria-current="active === item.id ? 'true' : undefined"
+        @click="go($event, navHref(item.id))"
         >{{ item.label }}</a
       >
     </nav>

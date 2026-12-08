@@ -9,6 +9,14 @@ export const ui = {
       menuClose: 'Закрыть меню',
       switchLang: 'Переключить на английский',
     },
+    error: {
+      notFoundTitle: 'Страницы здесь нет',
+      notFoundText:
+        'Ссылка устарела или в адресе опечатка. Вернитесь на главную или откройте нужный раздел.',
+      failTitle: 'Что-то пошло не так',
+      failText: 'Сервер не смог обработать запрос. Обновите страницу или вернитесь на главную.',
+      home: 'На главную',
+    },
     menu: {
       navLabel: 'Навигация по разделам',
       sectionsLabel: 'Разделы',
@@ -101,6 +109,14 @@ export const ui = {
       menuOpen: 'Open menu',
       menuClose: 'Close menu',
       switchLang: 'Switch to Russian',
+    },
+    error: {
+      notFoundTitle: 'Nothing lives here',
+      notFoundText:
+        'The link is outdated or the address has a typo. Go back home or open a section.',
+      failTitle: 'Something went wrong',
+      failText: 'The server could not handle the request. Reload the page or go back home.',
+      home: 'Back to home',
     },
     menu: {
       navLabel: 'Section navigation',

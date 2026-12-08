@@ -8,20 +8,20 @@ import { createSeams } from '~/composables/useSeams'
 import { applyTypography } from '~/utils/typography'
 import { clamp01, smoothstep } from '~/utils/ease'
 
-gsap.registerPlugin(ScrollTrigger)
+export const useHomeMotion = () => {
+  if (import.meta.server) return
 
-export default defineNuxtPlugin((nuxtApp) => {
-  const reduce =
-    import.meta.client && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (!reduce) document.documentElement.classList.add('reveal')
+
   let dispose: (() => void) | undefined
+  const menu = useSiteMenu()
+  const loaderDone = useState('loader-done', () => false)
 
-  nuxtApp.hook('app:mounted', () => {
-    if (!import.meta.client) return
-
-    if (!reduce) document.documentElement.classList.add('reveal')
+  onMounted(() => {
+    gsap.registerPlugin(ScrollTrigger)
 
     const smooth = useSmoothScroll()
-    const menu = useSiteMenu()
     const reveal = useReveal(reduce)
     const seams = createSeams()
     const listeners: Array<() => void> = []
@@ -62,9 +62,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     reveal.count('.about__num')
 
     const stats = document.querySelector<HTMLElement>('.about__stats')
-    const statCards = Array.from(
-      document.querySelectorAll<HTMLElement>('.about__stat'),
-    )
+    const statCards = Array.from(document.querySelectorAll<HTMLElement>('.about__stat'))
     const statsTick = () => {
       if (!stats) return
       const rect = stats.getBoundingClientRect()
@@ -160,9 +158,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     listen(window, 'resize', centerGlow)
 
     const tracks = Array.from(document.querySelectorAll<HTMLElement>('[data-mq]'))
-    const sections = Array.from(
-      document.querySelectorAll<HTMLElement>('main > section'),
-    )
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('main > section'))
     const about = document.querySelector<HTMLElement>('#about')
     const sectionNums = Array.from(document.querySelectorAll<HTMLElement>('.section-num'))
     let lastProgress = -1
@@ -172,7 +168,9 @@ export default defineNuxtPlugin((nuxtApp) => {
       const height = window.innerHeight
       const unit = Math.min(210, Math.max(130, window.innerWidth * 0.15))
       const depth = unit * 0.9
-      const progress = reduce ? 1 : clamp01((height - about.getBoundingClientRect().top) / (height * 0.7))
+      const progress = reduce
+        ? 1
+        : clamp01((height - about.getBoundingClientRect().top) / (height * 0.7))
       if (progress === 1 && lastProgress === 1) return
       lastProgress = progress
       const right = height * 0.54 * (1 - progress)
@@ -348,9 +346,8 @@ export default defineNuxtPlugin((nuxtApp) => {
           window.setTimeout(() => ScrollTrigger.refresh(), 1200)
         }
 
-        const loaderDone = useState('loader-done', () => false)
         if (document.documentElement.classList.contains('is-loading') && !loaderDone.value) {
-          window.addEventListener('vansite:loader-done', playHero, { once: true })
+          listen(window, 'vansite:loader-done', playHero, { once: true })
         } else {
           playHero()
         }
@@ -369,5 +366,8 @@ export default defineNuxtPlugin((nuxtApp) => {
     }
   })
 
-  nuxtApp.hook('app:unmounted', () => dispose?.())
-})
+  onBeforeUnmount(() => {
+    dispose?.()
+    dispose = undefined
+  })
+}

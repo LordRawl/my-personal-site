@@ -1,6 +1,13 @@
 <script setup lang="ts">
+const nuxtApp = useNuxtApp()
 const siteUrl = (useRuntimeConfig().public.siteUrl as string) || ''
 const { locale, t } = useLocale()
+
+const showLoader = import.meta.server || nuxtApp.isHydrating
+
+onMounted(() => {
+  if (!showLoader) document.documentElement.classList.remove('is-loading')
+})
 
 useHead(() => ({
   htmlAttrs: { lang: locale.value },
@@ -45,7 +52,7 @@ useHead(() => ({
     {
       key: 'loader-init',
       innerHTML:
-        "(function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('no-loader'))return}catch(e){}document.documentElement.classList.add('is-loading')})()",
+        "(function(){if(document.readyState!=='loading')return;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('no-loader'))return}catch(e){}document.documentElement.classList.add('is-loading')})()",
     },
     {
       key: 'reveal-flag',
@@ -103,22 +110,7 @@ useHead(() => ({
 
 <template>
   <div>
-    <SiteLoader />
-    <SiteHeader />
-    <SiteMenu />
-
-    <main id="top">
-      <HeroSection />
-      <AboutSection />
-      <WorksSection />
-      <StackSection />
-      <ExperienceSection />
-      <ContactsSection />
-    </main>
-
-    <SiteFooter />
-
-    <ProjectDialog />
-    <GameDialog />
+    <SiteLoader v-if="showLoader" />
+    <NuxtPage />
   </div>
 </template>
