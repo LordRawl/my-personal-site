@@ -79,6 +79,11 @@ export const ui = {
       gameClose: 'Закрыть',
       gameLoading: 'Загрузка игры...',
     },
+    cookie: {
+      badge: 'Вас посчитали. И всё',
+      text: 'Да, тут есть cookie. Нет, за вами никто не следит: счётчику интересно только "откуда" и "докуда", а не "кто вы такой".',
+      accept: 'ну и ладно',
+    },
     seo: {
       title: 'Frontend-разработчик Иван Есин — Vue 3, Nuxt, TypeScript',
       description:
@@ -180,6 +185,11 @@ export const ui = {
       gameTitle: 'Frontend Game',
       gameClose: 'Close',
       gameLoading: 'Loading game...',
+    },
+    cookie: {
+      badge: "You've been counted. That's it",
+      text: 'Yes, there are cookies here. No, nobody is watching you: the counter only cares where you came from and how far you got — not who you are.',
+      accept: 'fine, whatever',
     },
     seo: {
       title: 'Frontend Developer Ivan Esin — Vue 3, Nuxt, TypeScript',

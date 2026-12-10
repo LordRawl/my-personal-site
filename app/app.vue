@@ -112,5 +112,6 @@ useHead(() => ({
   <div>
     <SiteLoader v-if="showLoader" />
     <NuxtPage />
+    <CookieNotice />
   </div>
 </template>
