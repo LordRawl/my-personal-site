@@ -229,13 +229,6 @@ html[data-theme='light'] .contacts__heading .heading-line path {
   gap: 3rem;
   margin-top: 1.5rem;
 }
-@media (min-width: 1024px) {
-  .contacts__grid {
-    grid-template-columns: repeat(2, minmax(0,1fr));
-    column-gap: 5rem;
-    align-items: start;
-  }
-}
 .contacts__heading {
   margin: 1rem 0 1.5rem;
   font: 900 clamp(2.2rem, 5.4vw, 5rem)/1 var(--fd);
@@ -256,6 +249,24 @@ html[data-theme='light'] .contacts__heading .heading-line path {
   margin: 2.5rem 0 0;
   padding: 0;
   list-style: none;
+}
+@media (min-width: 1024px) {
+  .contacts__grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    column-gap: 5rem;
+    align-items: start;
+  }
+  .contacts__intro {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+  .contacts__socials {
+    margin-top: auto;
+  }
+  html[lang='en'] .contacts__heading {
+    font-size: clamp(2.2rem, 4vw, 3.7rem);
+  }
 }
 @media (max-width: 1023px) {
   .contacts__grid {
