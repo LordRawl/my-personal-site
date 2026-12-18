@@ -12,7 +12,17 @@ const nameEl = ref<HTMLInputElement | null>(null)
 const contactEl = ref<HTMLInputElement | null>(null)
 const messageEl = ref<HTMLTextAreaElement | null>(null)
 
-const t0 = import.meta.client ? Date.now() : 0
+let contactToken = ''
+const loadContactToken = async () => {
+  try {
+    const res = await $fetch<{ token: string }>('/api/contact/token')
+    contactToken = res.token
+  } catch {
+    contactToken = ''
+  }
+}
+if (import.meta.client) void loadContactToken()
+
 const statusText = computed(() => (status.value ? t(`contacts.${status.value}`) : ''))
 
 const submit = async () => {
@@ -37,6 +47,8 @@ const submit = async () => {
   busy.value = true
   status.value = 'statusSending'
   try {
+    if (!contactToken) await loadContactToken()
+    if (!contactToken) throw new Error('token unavailable')
     const res = await $fetch<{ ok?: boolean }>('/api/contact', {
       method: 'POST',
       body: {
@@ -44,7 +56,7 @@ const submit = async () => {
         contact: contact.value,
         message: message.value,
         website: website.value,
-        loadTime: t0,
+        token: contactToken,
       },
     })
     if (!res.ok) throw new Error('send failed')

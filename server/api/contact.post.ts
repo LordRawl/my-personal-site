@@ -4,17 +4,30 @@ const rateLimitMap = new Map<string, number[]>()
 const RATE_LIMIT = 3
 const RATE_WINDOW = 10 * 60 * 1000
 
+const isSameOrigin = (value: string, host?: string) => {
+  if (!host) return false
+  try {
+    return new URL(value).host === host
+  } catch {
+    return false
+  }
+}
+
 export default defineEventHandler(async (event) => {
   const body = await readBody(event)
   const config = useRuntimeConfig()
 
-  if (body.website) {
-    throw createError({ statusCode: 400, message: 'Bad request' })
+  const host = getHeader(event, 'host')
+  const origin = getHeader(event, 'origin')
+  const referer = getHeader(event, 'referer')
+  if ((origin && !isSameOrigin(origin, host)) || (referer && !isSameOrigin(referer, host))) {
+    return { ok: true }
   }
 
-  const loadTime = Number(body.loadTime)
-  if (!loadTime || Date.now() - loadTime < 3000) {
-    throw createError({ statusCode: 400, message: 'Too fast' })
+  if (body.website) return { ok: true }
+
+  if (!isValidContactToken(body.token, config.contactTokenSecret || config.telegramBotToken)) {
+    return { ok: true }
   }
 
   const ip =

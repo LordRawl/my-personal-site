@@ -29,6 +29,7 @@ export default defineNuxtConfig({
     },
   ],
   runtimeConfig: {
+    contactTokenSecret: '',
     telegramBotToken: '',
     telegramChatId: '',
     public: {
